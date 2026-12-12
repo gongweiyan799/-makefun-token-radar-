@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="radar-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Token Launch Radar</h1>
+        <p class="tagline">Every protocol that records no token, ranked by what its launch would be worth — and how to farm it before it happens.</p>
+      </div>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+
+<section class="method" aria-label="How the ranking is computed">
+  <div class="method-inner">
+    <p class="formula">implied value = TVL &times; category multiple &times; momentum &times; maturity &times; breadth</p>
+    <ul class="factors">
+      <li><strong>Category multiple</strong> — median market-cap/TVL of same-category protocols whose token already trades, shrunk toward the global median. Traded tokens price the board; they are never on it.</li>
+      <li><strong>Momentum</strong> — 1 + 0.55&middot;tanh(7-day TVL change / 14). Growth into a launch counts, one wild week does not dominate.</li>
+      <li><strong>Maturity</strong> — how long DefiLlama has tracked the protocol with no token recorded. A long record is a credible launch; a new listing is discounted.</li>
+      <li><strong>Range, not a point</strong> — each row shows conservative (&times;0.45) to optimistic (&times;1.90). The board value is the base case between them.</li>
+    </ul>
+    <p class="coverage" id="coverage"></p>
+  </div>
+</section>
+
+<main class="layout">
+  <section class="podium" id="podium" aria-label="Top three"></section>
+
+  <section class="controls" aria-label="Filter and sort the board">
+    <div class="presets" id="presets" role="group" aria-label="Preset views"></div>
+    <div class="control-row">
+      <label>Search <input id="search" type="search" placeholder="name or slug"></label>
+      <label>Category <select id="category"></select></label>
+      <label>Chain <select id="chain"></select></label>
+      <label>Sort by
+        <select id="sort">
+          <option value="rank">Rank (implied value)</option>
+          <option value="tvl">TVL</option>
+          <option value="change">7-day growth</option>
+          <option value="confidence">Confidence</option>
+          <option value="age">Longest tracked</option>
+        </select>
+      </label>
+      <label class="toggle"><input id="watchlist-only" type="checkbox"> Watchlist only</label>
+    </div>
+    <p class="result-count" id="result-count"></p>
+  </section>
+
+  <section class="board-wrap" aria-label="Ranked board">
+    <table class="board">
+      <thead>
+        <tr>
+          <th class="num">Rank</th>
+          <th>Protocol</th>
+          <th class="num">TVL</th>
+          <th class="num">7-day</th>
+          <th class="num">Multiple</th>
+          <th>Implied launch value (conservative &rarr; optimistic)</th>
+          <th class="num">Base case</th>
+          <th>Confidence</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <button id="show-all" class="show-all" type="button"></button>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail" hidden></aside>
+</main>
+
+<footer class="colophon">
+  <p id="source-line"></p>
+  <p>“Records no token” is DefiLlama's record, not proof a token does not exist. Wrapped, staked and bridged products of trading tokens, and exchange balances, are excluded from the board. Implied values are this model's claim from snapshot figures alone — not a prediction that a token will launch, and not investment advice. Farm plans assume small, ordinary usage; never deposit what you cannot leave locked, and verify every contract address through official channels before transacting.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
